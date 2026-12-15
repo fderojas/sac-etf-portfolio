@@ -50,7 +50,7 @@ def main():
 
     filas = []
     for nombre, X_esc in tramos.items():
-        env = EntornoCartera(X_esc, df.loc[X_esc.index, ETFS])
+        env = EntornoCartera(X_esc, df.loc[X_esc.index, ETFS], coste=COSTE)
         observaciones, pesos, r_agente = recorrer(modelo, env)
         r_ew = env.rend.mean(axis=1)           # equal-weight rebalanceado a diario
 
